@@ -1,498 +1,835 @@
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --app-bg:var(--color-background-primary);
-  --surface:var(--color-background-secondary);
-  --border:var(--color-border-tertiary);
-  --border-md:var(--color-border-secondary);
-  --text:var(--color-text-primary);
-  --text-2:var(--color-text-secondary);
-  --text-3:var(--color-text-tertiary);
-  --accent:#1D9E75;
-  --accent-light:#E1F5EE;
-  --accent-text:#085041;
-  --warn:#BA7517;
-  --warn-light:#FAEEDA;
-  --warn-text:#633806;
-  --danger:#A32D2D;
-  --danger-light:#FCEBEB;
-  --danger-text:#501313;
-  --info:#185FA5;
-  --info-light:#E6F1FB;
-  --info-text:#042C53;
-  --r:10px;
-  --r-lg:14px;
-  --ff:'DM Sans',var(--font-sans),sans-serif;
-  --fm:'DM Mono',var(--font-mono),monospace;
-}
-body{font-family:var(--ff);color:var(--text);background:transparent}
-.app{padding:1rem 0 2rem}
-.nav{display:flex;gap:0;border:0.5px solid var(--border-md);border-radius:var(--r);overflow:hidden;margin-bottom:1.5rem;background:var(--surface)}
-.nav-item{flex:1;padding:10px 8px;text-align:center;cursor:pointer;font-size:12px;font-weight:500;color:var(--text-2);transition:all .2s;border-right:0.5px solid var(--border);letter-spacing:.01em}
-.nav-item:last-child{border-right:none}
-.nav-item:hover{color:var(--text);background:var(--app-bg)}
-.nav-item.on{background:var(--text);color:var(--app-bg);border-color:var(--text)}
-.nav-item i{display:block;font-size:16px;margin-bottom:3px}
-.panel{display:none;animation:fadeUp .25s ease}
-.panel.on{display:block}
-@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.full{grid-column:1/-1}
-.field{display:flex;flex-direction:column;gap:5px}
-.field label{font-size:11px;font-weight:500;color:var(--text-3);letter-spacing:.06em;text-transform:uppercase}
-.field input,.field select{font-family:var(--ff);font-size:14px;padding:9px 12px;border:0.5px solid var(--border-md);border-radius:var(--r);background:var(--app-bg);color:var(--text);width:100%;transition:border-color .15s}
-.field input:focus,.field select:focus{outline:none;border-color:var(--accent)}
-.btn-calc{width:100%;padding:12px;margin:14px 0;background:var(--text);color:var(--app-bg);border:none;border-radius:var(--r);font-size:14px;font-weight:500;cursor:pointer;font-family:var(--ff);letter-spacing:.01em;transition:opacity .15s}
-.btn-calc:hover{opacity:.85}
-.btn-calc:active{transform:scale(.99)}
-.results{display:none}
-.results.on{display:block;animation:fadeUp .3s ease}
-.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:1rem}
-.kpi{background:var(--surface);border-radius:var(--r);padding:14px 14px 12px;position:relative;overflow:hidden}
-.kpi-label{font-size:11px;font-weight:500;color:var(--text-3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
-.kpi-val{font-family:var(--fm);font-size:26px;font-weight:500;color:var(--text);line-height:1}
-.kpi-unit{font-size:11px;color:var(--text-3);margin-top:4px}
-.kpi-accent{border-left:3px solid var(--accent);border-radius:0 var(--r) var(--r) 0}
-.kpi-warn{border-left:3px solid var(--warn)}
-.kpi-danger{border-left:3px solid var(--danger)}
-.kpi-info{border-left:3px solid var(--info)}
-.status{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-radius:var(--r);margin-bottom:1rem;border:0.5px solid}
-.status i{font-size:18px;flex-shrink:0;margin-top:1px}
-.status-title{font-size:13px;font-weight:500;line-height:1.4}
-.status-sub{font-size:12px;margin-top:3px;opacity:.8}
-.s-ok{background:var(--accent-light);border-color:#5DCAA5;color:var(--accent-text)}
-.s-warn{background:var(--warn-light);border-color:#EF9F27;color:var(--warn-text)}
-.s-danger{background:var(--danger-light);border-color:#F09595;color:var(--danger-text)}
-.s-info{background:var(--info-light);border-color:#85B7EB;color:var(--info-text)}
-.section-hd{font-size:11px;font-weight:500;color:var(--text-3);letter-spacing:.06em;text-transform:uppercase;margin:1.25rem 0 .6rem}
-.divider{border:none;border-top:0.5px solid var(--border);margin:1.25rem 0}
-.bmi-scale{margin-bottom:1rem}
-.bmi-track{height:6px;border-radius:3px;background:linear-gradient(to right,#85B7EB 0%,#5DCAA5 28%,#EF9F27 55%,#E24B4A 75%,#A32D2D 100%);position:relative;margin:10px 0 6px}
-.bmi-thumb{position:absolute;top:-5px;width:16px;height:16px;border-radius:50%;background:var(--text);border:2.5px solid var(--app-bg);transform:translateX(-50%);transition:left .5s cubic-bezier(.34,1.56,.64,1)}
-.bmi-ticks{display:flex;justify-content:space-between;font-size:10px;color:var(--text-3)}
-.zone-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:0.5px solid var(--border)}
-.zone-row:last-child{border-bottom:none}
-.zone-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
-.zone-name{font-size:13px;color:var(--text);flex:1}
-.zone-desc{font-size:11px;color:var(--text-3)}
-.zone-bpm{font-family:var(--fm);font-size:13px;font-weight:500;color:var(--text)}
-.macro-bar{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:8px 0 4px;gap:2px}
-.macro-seg{height:100%;border-radius:3px;transition:width .5s}
-.macro-legend{display:flex;gap:14px;font-size:11px;color:var(--text-3)}
-.macro-legend span{display:flex;align-items:center;gap:5px}
-.macro-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0}
-.chart-wrap{position:relative;width:100%;height:220px;margin:8px 0 1rem}
-.water-bottles{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
-.bottle{width:28px;height:44px;border:1.5px solid var(--border-md);border-radius:4px 4px 3px 3px;position:relative;overflow:hidden;background:var(--app-bg)}
-.bottle-fill{position:absolute;bottom:0;left:0;right:0;background:#85B7EB;transition:height .6s}
-.bottle-cap{width:14px;height:5px;background:var(--border-md);border-radius:2px 2px 0 0;margin:0 auto -1.5px;position:relative;z-index:1}
-.tip-row{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:12px;color:var(--text-2);line-height:1.5}
-.tip-row i{font-size:15px;color:var(--text-3);margin-top:1px;flex-shrink:0}
-.bf-gauge{position:relative;margin:10px 0 1rem}
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); }
+
+  .app-header {
+    background: #C0392B;
+    color: white;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+  }
+  .header-icon { font-size: 22px; }
+  .header-title { font-size: 18px; font-weight: 500; }
+  .header-sub { font-size: 12px; opacity: 0.85; margin-top: 2px; }
+  .header-badge {
+    margin-left: auto;
+    background: rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .app-body {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-top: none;
+    border-radius: 0 0 var(--border-radius-lg) var(--border-radius-lg);
+    min-height: 640px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .search-bar {
+    padding: 14px 16px;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .search-bar input {
+    flex: 1;
+    border: 0.5px solid var(--color-border-secondary);
+    border-radius: var(--border-radius-md);
+    padding: 8px 12px;
+    font-size: 14px;
+    background: var(--color-background-secondary);
+    color: var(--color-text-primary);
+  }
+  .search-bar input:focus { outline: none; border-color: #C0392B; }
+  .btn-search {
+    background: #C0392B;
+    color: white;
+    border: none;
+    border-radius: var(--border-radius-md);
+    padding: 8px 16px;
+    font-size: 14px;
+    cursor: pointer;
+    font-weight: 500;
+  }
+  .btn-search:hover { background: #A93226; }
+
+  .category-tabs {
+    display: flex;
+    overflow-x: auto;
+    gap: 0;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    padding: 0 16px;
+    scrollbar-width: none;
+  }
+  .category-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    padding: 10px 14px;
+    font-size: 13px;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--color-text-secondary);
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    font-weight: 400;
+    transition: color 0.15s;
+  }
+  .tab-btn.active {
+    color: #C0392B;
+    border-bottom-color: #C0392B;
+    font-weight: 500;
+  }
+  .tab-btn:hover { color: var(--color-text-primary); }
+
+  .main-content {
+    display: flex;
+    flex: 1;
+    min-height: 540px;
+  }
+
+  .situation-list {
+    width: 220px;
+    border-right: 0.5px solid var(--color-border-tertiary);
+    overflow-y: auto;
+    flex-shrink: 0;
+  }
+  .situation-item {
+    padding: 12px 16px;
+    cursor: pointer;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.12s;
+  }
+  .situation-item:hover { background: var(--color-background-secondary); }
+  .situation-item.active { background: #FDF0EE; border-left: 3px solid #C0392B; }
+  .situation-icon { font-size: 18px; flex-shrink: 0; }
+  .situation-name { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
+  .situation-severity {
+    margin-left: auto;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+  .sev-critical { background: #FCEBEB; color: #A32D2D; }
+  .sev-high { background: #FAEEDA; color: #854F0B; }
+  .sev-medium { background: #EAF3DE; color: #3B6D11; }
+
+  .guide-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .guide-placeholder {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--color-text-tertiary);
+    padding: 40px;
+    text-align: center;
+  }
+  .guide-placeholder .ph-icon { font-size: 40px; opacity: 0.4; }
+  .guide-placeholder p { font-size: 14px; max-width: 260px; line-height: 1.6; }
+
+  .guide-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0;
+    display: none;
+    flex-direction: column;
+  }
+  .guide-content.visible { display: flex; }
+
+  .guide-top {
+    padding: 16px 20px 12px;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .guide-title-area { flex: 1; }
+  .guide-title { font-size: 17px; font-weight: 500; color: var(--color-text-primary); }
+  .guide-meta { font-size: 12px; color: var(--color-text-secondary); margin-top: 4px; }
+  .severity-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  .guide-steps-area {
+    padding: 16px 20px;
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  .step-group { margin-bottom: 20px; }
+  .step-group-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+  }
+  .step-item {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 10px;
+    align-items: flex-start;
+  }
+  .step-num {
+    width: 24px;
+    height: 24px;
+    background: #C0392B;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .step-text { font-size: 14px; color: var(--color-text-primary); line-height: 1.6; }
+  .step-note {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    background: var(--color-background-secondary);
+    padding: 6px 10px;
+    border-radius: var(--border-radius-md);
+    border-left: 3px solid var(--color-border-secondary);
+  }
+
+  .warning-box {
+    background: #FCEBEB;
+    border: 0.5px solid #F7C1C1;
+    border-radius: var(--border-radius-md);
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .warning-box .wi { color: #A32D2D; font-size: 16px; margin-top: 1px; }
+  .warning-box p { font-size: 13px; color: #793E3E; line-height: 1.5; }
+
+  .ai-section {
+    border-top: 0.5px solid var(--color-border-tertiary);
+    padding: 14px 16px;
+    background: var(--color-background-secondary);
+  }
+  .ai-label {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ai-label .dot {
+    width: 6px; height: 6px;
+    background: #27AE60;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .ai-input-row { display: flex; gap: 8px; }
+  .ai-input-row input {
+    flex: 1;
+    border: 0.5px solid var(--color-border-secondary);
+    border-radius: var(--border-radius-md);
+    padding: 8px 12px;
+    font-size: 13px;
+    background: var(--color-background-primary);
+    color: var(--color-text-primary);
+  }
+  .ai-input-row input:focus { outline: none; border-color: #C0392B; }
+  .btn-ask {
+    background: #C0392B;
+    color: white;
+    border: none;
+    border-radius: var(--border-radius-md);
+    padding: 8px 14px;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+  .btn-ask:hover { background: #A93226; }
+  .btn-ask:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  .ai-response {
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-md);
+    font-size: 13px;
+    color: var(--color-text-primary);
+    line-height: 1.65;
+    display: none;
+    white-space: pre-wrap;
+  }
+  .ai-response.visible { display: block; }
+
+  .loading-dots {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .loading-dots span {
+    width: 6px; height: 6px;
+    background: #C0392B;
+    border-radius: 50%;
+    animation: bounce 0.9s infinite;
+  }
+  .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes bounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-5px); }
+  }
+
+  .quick-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .quick-btn {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-secondary);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    color: var(--color-text-secondary);
+    transition: all 0.12s;
+  }
+  .quick-btn:hover {
+    background: var(--color-background-info);
+    color: var(--color-text-info);
+    border-color: var(--color-border-info);
+  }
 </style>
 
-<h2 class="sr-only">건강 지표 계산기 — BMI, 기초대사량, 체지방률, 목표 심박수, 수분 섭취량을 계산합니다.</h2>
+<h2 class="sr-only">종합병원 응급처치 가이드 애플리케이션 — 상황별 응급처치 절차와 AI 질문 기능 제공</h2>
 
-<div class="app">
-  <nav class="nav">
-    <div class="nav-item on" onclick="switchTab(this,'bmi')"><i class="ti ti-weight" aria-hidden="true"></i>BMI</div>
-    <div class="nav-item" onclick="switchTab(this,'bmr')"><i class="ti ti-flame" aria-hidden="true"></i>대사량</div>
-    <div class="nav-item" onclick="switchTab(this,'bf')"><i class="ti ti-body-scan" aria-hidden="true"></i>체지방</div>
-    <div class="nav-item" onclick="switchTab(this,'hr')"><i class="ti ti-heartbeat" aria-hidden="true"></i>심박수</div>
-    <div class="nav-item" onclick="switchTab(this,'h2o')"><i class="ti ti-droplet" aria-hidden="true"></i>수분량</div>
-  </nav>
+<div class="app-header">
+  <i class="ti ti-emergency-bed header-icon" aria-hidden="true"></i>
+  <div>
+    <div class="header-title">응급처치 가이드</div>
+    <div class="header-sub">종합병원 의료진 전용 프로토콜</div>
+  </div>
+  <div class="header-badge">🏥 병원 전용</div>
+</div>
 
-  <!-- BMI -->
-  <div class="panel on" id="p-bmi">
-    <div class="grid2">
-      <div class="field"><label>성별</label><select id="b-sex"><option value="m">남성</option><option value="f">여성</option></select></div>
-      <div class="field"><label>나이</label><input type="number" id="b-age" placeholder="30" min="5" max="120"></div>
-      <div class="field"><label>키 (cm)</label><input type="number" id="b-h" placeholder="170" min="50" max="250"></div>
-      <div class="field"><label>체중 (kg)</label><input type="number" id="b-w" placeholder="65" min="10" max="300"></div>
-    </div>
-    <button class="btn-calc" onclick="doBMI()"><i class="ti ti-calculator" style="vertical-align:-2px;margin-right:6px" aria-hidden="true"></i>계산하기</button>
-    <div class="results" id="r-bmi">
-      <div class="kpi-row">
-        <div class="kpi" id="bmi-kpi1"><div class="kpi-label">BMI 수치</div><div class="kpi-val" id="bmi-num">—</div><div class="kpi-unit">kg/m²</div></div>
-        <div class="kpi" id="bmi-kpi2"><div class="kpi-label">분류</div><div class="kpi-val" id="bmi-cat" style="font-size:18px;padding-top:4px">—</div><div class="kpi-unit" id="bmi-range-lbl">—</div></div>
-        <div class="kpi kpi-accent"><div class="kpi-label">표준 체중</div><div class="kpi-val" id="bmi-ideal">—</div><div class="kpi-unit">kg (BMI 22 기준)</div></div>
-        <div class="kpi"><div class="kpi-label">체중 차이</div><div class="kpi-val" id="bmi-diff">—</div><div class="kpi-unit" id="bmi-diff-lbl">kg</div></div>
-      </div>
-      <div class="status" id="bmi-status"><i class="ti ti-info-circle" aria-hidden="true"></i><div><div class="status-title" id="bmi-st">—</div><div class="status-sub" id="bmi-ss">—</div></div></div>
-      <div class="section-hd">BMI 범위 시각화</div>
-      <div class="bmi-scale">
-        <div class="bmi-track"><div class="bmi-thumb" id="bmi-thumb" style="left:0%"></div></div>
-        <div class="bmi-ticks"><span>저체중<br>&lt;18.5</span><span>정상<br>18.5–24.9</span><span>과체중<br>25–29.9</span><span>비만<br>≥30</span></div>
-      </div>
-      <div class="section-hd">추가 건강 지표</div>
-      <div class="grid2">
-        <div class="kpi"><div class="kpi-label">허리 목표 (남)</div><div class="kpi-val" style="font-size:16px;padding-top:2px">90cm 이하</div><div class="kpi-unit">복부 비만 기준</div></div>
-        <div class="kpi"><div class="kpi-label">허리 목표 (여)</div><div class="kpi-val" style="font-size:16px;padding-top:2px">85cm 이하</div><div class="kpi-unit">복부 비만 기준</div></div>
-      </div>
-    </div>
+<div class="app-body">
+  <div class="search-bar">
+    <i class="ti ti-search" style="font-size:16px; color:var(--color-text-secondary);" aria-hidden="true"></i>
+    <input type="text" id="searchInput" placeholder="증상 또는 응급 상황 검색..." />
+    <button class="btn-search" onclick="handleSearch()">검색</button>
   </div>
 
-  <!-- BMR -->
-  <div class="panel" id="p-bmr">
-    <div class="grid2">
-      <div class="field"><label>성별</label><select id="r-sex"><option value="m">남성</option><option value="f">여성</option></select></div>
-      <div class="field"><label>나이</label><input type="number" id="r-age" placeholder="30" min="10" max="120"></div>
-      <div class="field"><label>키 (cm)</label><input type="number" id="r-h" placeholder="170"></div>
-      <div class="field"><label>체중 (kg)</label><input type="number" id="r-w" placeholder="65"></div>
-      <div class="field full"><label>활동 수준</label>
-        <select id="r-act">
-          <option value="1.2">비활동적 — 거의 운동 없음</option>
-          <option value="1.375">가벼운 활동 — 주 1–3회</option>
-          <option value="1.55" selected>보통 활동 — 주 3–5회</option>
-          <option value="1.725">활발한 활동 — 주 6–7회</option>
-          <option value="1.9">매우 활발 — 하루 2회 운동</option>
-        </select>
+  <div class="category-tabs" id="categoryTabs"></div>
+
+  <div class="main-content">
+    <div class="situation-list" id="situationList"></div>
+
+    <div class="guide-panel">
+      <div class="guide-placeholder" id="guidePlaceholder">
+        <i class="ti ti-first-aid-kit ph-icon" aria-hidden="true"></i>
+        <p>왼쪽 목록에서 응급 상황을 선택하면<br>처치 가이드가 표시됩니다.</p>
       </div>
-    </div>
-    <button class="btn-calc" onclick="doBMR()"><i class="ti ti-calculator" style="vertical-align:-2px;margin-right:6px" aria-hidden="true"></i>계산하기</button>
-    <div class="results" id="r-bmr">
-      <div class="kpi-row">
-        <div class="kpi kpi-accent"><div class="kpi-label">기초대사량 BMR</div><div class="kpi-val" id="bmr-v">—</div><div class="kpi-unit">kcal / 일</div></div>
-        <div class="kpi"><div class="kpi-label">유지 칼로리 TDEE</div><div class="kpi-val" id="tdee-v">—</div><div class="kpi-unit">kcal / 일</div></div>
-        <div class="kpi kpi-info"><div class="kpi-label">감량 목표 (-500)</div><div class="kpi-val" id="loss-v">—</div><div class="kpi-unit">kcal / 일</div></div>
-        <div class="kpi kpi-warn"><div class="kpi-label">증량 목표 (+300)</div><div class="kpi-val" id="gain-v">—</div><div class="kpi-unit">kcal / 일</div></div>
-      </div>
-      <div class="section-hd">칼로리 구성 차트</div>
-      <div class="chart-wrap"><canvas id="bmr-chart" role="img" aria-label="유지·감량·증량별 일일 칼로리 비교 막대차트">일일 칼로리 목표 비교</canvas></div>
-      <div class="section-hd">3대 영양소 권장량 (유지 기준)</div>
-      <div id="macro-bar-wrap">
-        <div class="macro-bar">
-          <div class="macro-seg" id="macro-carb" style="background:#378ADD;flex:2.5"></div>
-          <div class="macro-seg" id="macro-prot" style="background:#1D9E75;flex:1.5"></div>
-          <div class="macro-seg" id="macro-fat" style="background:#EF9F27;flex:1"></div>
+
+      <div class="guide-content" id="guideContent">
+        <div class="guide-top">
+          <div class="guide-title-area">
+            <div class="guide-title" id="guideTitle">–</div>
+            <div class="guide-meta" id="guideMeta">–</div>
+          </div>
+          <span class="severity-badge" id="severityBadge">–</span>
         </div>
-        <div class="macro-legend">
-          <span><span class="macro-dot" style="background:#378ADD"></span>탄수화물 <b id="mc">—</b>g</span>
-          <span><span class="macro-dot" style="background:#1D9E75"></span>단백질 <b id="mp">—</b>g</span>
-          <span><span class="macro-dot" style="background:#EF9F27"></span>지방 <b id="mf">—</b>g</span>
+        <div class="guide-steps-area" id="guideStepsArea"></div>
+      </div>
+
+      <div class="ai-section">
+        <div class="ai-label">
+          <span class="dot"></span>
+          AI 의료 보조 — 추가 질문
         </div>
+        <div class="ai-input-row">
+          <input type="text" id="aiQuestion" placeholder="예: 소아 용량 기준은 어떻게 되나요?" />
+          <button class="btn-ask" id="askBtn" onclick="askAI()">질문 ↗</button>
+        </div>
+        <div class="quick-btns" id="quickBtns"></div>
+        <div class="ai-response" id="aiResponse"></div>
       </div>
-    </div>
-  </div>
-
-  <!-- Body Fat -->
-  <div class="panel" id="p-bf">
-    <div class="grid2">
-      <div class="field"><label>성별</label><select id="f-sex" onchange="toggleHip()"><option value="m">남성</option><option value="f">여성</option></select></div>
-      <div class="field"><label>키 (cm)</label><input type="number" id="f-h" placeholder="170"></div>
-      <div class="field"><label>허리 둘레 (cm)</label><input type="number" id="f-waist" placeholder="80"></div>
-      <div class="field"><label>목 둘레 (cm)</label><input type="number" id="f-neck" placeholder="38"></div>
-      <div class="field full" id="hip-wrap" style="display:none"><label>엉덩이 둘레 (cm)</label><input type="number" id="f-hip" placeholder="95"></div>
-    </div>
-    <div class="status s-info" style="margin-top:0;margin-bottom:12px">
-      <i class="ti ti-ruler-measure" aria-hidden="true"></i>
-      <div><div class="status-title">미 해군 공식 (U.S. Navy Method)</div><div class="status-sub">줄자로 숨을 내쉰 상태에서 배꼽 위 허리를, 후두부 아래 목을 측정하세요.</div></div>
-    </div>
-    <button class="btn-calc" onclick="doBF()"><i class="ti ti-calculator" style="vertical-align:-2px;margin-right:6px" aria-hidden="true"></i>계산하기</button>
-    <div class="results" id="r-bf">
-      <div class="kpi-row">
-        <div class="kpi kpi-accent"><div class="kpi-label">체지방률</div><div class="kpi-val" id="bf-v">—</div><div class="kpi-unit">%</div></div>
-        <div class="kpi"><div class="kpi-label">분류</div><div class="kpi-val" id="bf-cat" style="font-size:18px;padding-top:4px">—</div><div class="kpi-unit" id="bf-range">—</div></div>
-        <div class="kpi"><div class="kpi-label">지방 무게</div><div class="kpi-val" id="bf-mass">—</div><div class="kpi-unit">kg</div></div>
-        <div class="kpi"><div class="kpi-label">제지방 체중</div><div class="kpi-val" id="lbm-v">—</div><div class="kpi-unit">kg</div></div>
-      </div>
-      <div class="status" id="bf-status"><i class="ti ti-info-circle" aria-hidden="true"></i><div><div class="status-title" id="bf-st">—</div><div class="status-sub" id="bf-ss">—</div></div></div>
-      <div class="section-hd">체지방 구성 시각화</div>
-      <div class="chart-wrap" style="height:180px"><canvas id="bf-chart" role="img" aria-label="체지방량 vs 제지방량 도넛차트">체지방 구성</canvas></div>
-      <p id="bf-ref-note" style="font-size:11px;color:var(--text-3);text-align:center;margin-top:-8px">* 체중을 추가로 입력하면 지방·제지방 무게를 계산합니다.</p>
-    </div>
-  </div>
-
-  <!-- Heart Rate -->
-  <div class="panel" id="p-hr">
-    <div class="grid2">
-      <div class="field"><label>나이</label><input type="number" id="hr-age" placeholder="30" min="10" max="100"></div>
-      <div class="field"><label>안정시 심박수 (bpm)</label><input type="number" id="hr-rest" placeholder="65" min="30" max="120"></div>
-    </div>
-    <div class="status s-info" style="margin-top:0;margin-bottom:12px">
-      <i class="ti ti-clock" aria-hidden="true"></i>
-      <div><div class="status-title">Karvonen 공식 사용</div><div class="status-sub">안정시 심박수는 아침 기상 직후 1분간 맥박을 재어 입력하세요. 더 정확한 결과를 얻을 수 있습니다.</div></div>
-    </div>
-    <button class="btn-calc" onclick="doHR()"><i class="ti ti-calculator" style="vertical-align:-2px;margin-right:6px" aria-hidden="true"></i>계산하기</button>
-    <div class="results" id="r-hr">
-      <div class="kpi-row">
-        <div class="kpi kpi-danger"><div class="kpi-label">최대 심박수</div><div class="kpi-val" id="hr-max">—</div><div class="kpi-unit">bpm</div></div>
-        <div class="kpi"><div class="kpi-label">심박 예비량 (HRR)</div><div class="kpi-val" id="hr-hrr">—</div><div class="kpi-unit">bpm</div></div>
-        <div class="kpi kpi-accent"><div class="kpi-label">지방 연소 최적</div><div class="kpi-val" id="hr-fat">—</div><div class="kpi-unit">bpm 구간</div></div>
-      </div>
-      <div class="section-hd">운동 강도별 심박수 구간</div>
-      <div id="hr-zones"></div>
-      <div class="section-hd">구간별 심박수 차트</div>
-      <div class="chart-wrap"><canvas id="hr-chart" role="img" aria-label="운동 강도별 심박수 범위 수평 막대차트">심박수 구간</canvas></div>
-    </div>
-  </div>
-
-  <!-- Water -->
-  <div class="panel" id="p-h2o">
-    <div class="grid2">
-      <div class="field"><label>체중 (kg)</label><input type="number" id="w-wt" placeholder="65" min="20" max="300"></div>
-      <div class="field"><label>운동 시간 (분 / 일)</label><input type="number" id="w-ex" placeholder="30" min="0" max="360"></div>
-      <div class="field"><label>날씨·환경</label>
-        <select id="w-cl">
-          <option value="0">실내 / 선선함</option>
-          <option value="250">따뜻함</option>
-          <option value="500">더움 (여름)</option>
-          <option value="800">매우 덥고 습함</option>
-        </select>
-      </div>
-      <div class="field"><label>특이 사항</label>
-        <select id="w-sp">
-          <option value="0">해당 없음</option>
-          <option value="300">임신 중</option>
-          <option value="700">수유 중</option>
-        </select>
-      </div>
-    </div>
-    <button class="btn-calc" onclick="doWater()"><i class="ti ti-calculator" style="vertical-align:-2px;margin-right:6px" aria-hidden="true"></i>계산하기</button>
-    <div class="results" id="r-h2o">
-      <div class="kpi-row">
-        <div class="kpi kpi-info"><div class="kpi-label">하루 권장량</div><div class="kpi-val" id="h2o-ml">—</div><div class="kpi-unit">ml</div></div>
-        <div class="kpi"><div class="kpi-label">컵 수 (200ml)</div><div class="kpi-val" id="h2o-cups">—</div><div class="kpi-unit">잔</div></div>
-        <div class="kpi"><div class="kpi-label">페트병 (500ml)</div><div class="kpi-val" id="h2o-btl">—</div><div class="kpi-unit">병</div></div>
-        <div class="kpi"><div class="kpi-label">시간당 목표</div><div class="kpi-val" id="h2o-hr">—</div><div class="kpi-unit">ml (16시간 기준)</div></div>
-      </div>
-      <div class="status s-info"><i class="ti ti-droplet" aria-hidden="true"></i><div><div class="status-title" id="h2o-tip">—</div></div></div>
-      <div class="section-hd">페트병 시각화</div>
-      <div class="water-bottles" id="h2o-bottles"></div>
-      <div class="divider"></div>
-      <div class="section-hd">수분 섭취 가이드</div>
-      <div class="tip-row"><i class="ti ti-sun" aria-hidden="true"></i>기상 직후 빈속에 물 한 컵 — 수면 중 손실된 수분을 빠르게 보충합니다.</div>
-      <div class="tip-row"><i class="ti ti-coffee" aria-hidden="true"></i>커피·차·알코올은 이뇨 효과가 있으므로 동량의 물을 추가로 마시세요.</div>
-      <div class="tip-row"><i class="ti ti-run" aria-hidden="true"></i>운동 전후 각 250ml, 운동 중 15–20분마다 150ml를 보충하세요.</div>
-      <div class="tip-row"><i class="ti ti-salad" aria-hidden="true"></i>과일·채소에서 하루 수분의 20% 정도를 자연스럽게 섭취할 수 있습니다.</div>
-      <div class="tip-row"><i class="ti ti-uv-index" aria-hidden="true"></i>소변 색이 짙은 노란색이면 수분 부족 신호입니다. 밝은 노란색이 이상적입니다.</div>
     </div>
   </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
-let bmrChart=null,bfChart=null,hrChart=null;
-
-function switchTab(el,id){
-  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('on'));
-  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
-  el.classList.add('on');
-  document.getElementById('p-'+id).classList.add('on');
-}
-
-function toggleHip(){
-  document.getElementById('hip-wrap').style.display=
-    document.getElementById('f-sex').value==='f'?'':'none';
-}
-
-function show(id){document.getElementById(id).classList.add('on')}
-
-function statusCls(c){
-  return {ok:'s-ok',warn:'s-warn',danger:'s-danger',info:'s-info'}[c];
-}
-function setStatus(el,cls,title,sub){
-  el.className='status '+statusCls(cls);
-  el.children[1].children[0].textContent=title;
-  el.children[1].children[1].textContent=sub;
-}
-
-function doBMI(){
-  const h=+document.getElementById('b-h').value;
-  const w=+document.getElementById('b-w').value;
-  const sex=document.getElementById('b-sex').value;
-  if(!h||!w)return;
-  const hm=h/100,bmi=w/(hm*hm),ideal=22*hm*hm,diff=w-ideal;
-  document.getElementById('bmi-num').textContent=bmi.toFixed(1);
-  document.getElementById('bmi-ideal').textContent=ideal.toFixed(1);
-  document.getElementById('bmi-diff').textContent=Math.abs(diff).toFixed(1);
-  document.getElementById('bmi-diff-lbl').textContent=diff>0?'kg 초과':'kg 미달';
-  let cat,range,cls,st,ss,kc;
-  if(bmi<18.5){cat='저체중';range='< 18.5';cls='info';kc='kpi-info';st='체중이 정상 범위보다 낮습니다';ss='균형 잡힌 식단으로 건강하게 체중을 늘려가세요.'}
-  else if(bmi<25){cat='정상';range='18.5–24.9';cls='ok';kc='kpi-accent';st='건강한 체중 범위입니다';ss='현재 생활 습관을 꾸준히 유지하세요. 훌륭합니다!'}
-  else if(bmi<30){cat='과체중';range='25–29.9';cls='warn';kc='kpi-warn';st='정상 범위를 약간 초과했습니다';ss='식단 조절과 규칙적인 유산소 운동이 도움됩니다.'}
-  else if(bmi<35){cat='비만 1단계';range='30–34.9';cls='danger';kc='kpi-danger';st='비만 범위에 해당합니다';ss='의사 또는 영양사와 체중 관리 계획을 세워보세요.'}
-  else{cat='비만 2단계+';range='≥ 35';cls='danger';kc='kpi-danger';st='고도비만 범위입니다';ss='전문 의료기관의 체계적인 관리가 필요합니다.'}
-  document.getElementById('bmi-cat').textContent=cat;
-  document.getElementById('bmi-range-lbl').textContent=range;
-  document.getElementById('bmi-kpi2').className='kpi '+kc;
-  setStatus(document.getElementById('bmi-status'),cls,st,ss);
-  const pct=Math.min(Math.max((bmi-14)/(42-14)*100,2),98);
-  document.getElementById('bmi-thumb').style.left=pct+'%';
-  show('r-bmi');
-}
-
-function doBMR(){
-  const sex=document.getElementById('r-sex').value;
-  const age=+document.getElementById('r-age').value;
-  const h=+document.getElementById('r-h').value;
-  const w=+document.getElementById('r-w').value;
-  const act=+document.getElementById('r-act').value;
-  if(!age||!h||!w)return;
-  let bmr=sex==='m'?10*w+6.25*h-5*age+5:10*w+6.25*h-5*age-161;
-  const tdee=Math.round(bmr*act);
-  bmr=Math.round(bmr);
-  const loss=tdee-500,gain=tdee+300;
-  document.getElementById('bmr-v').textContent=bmr.toLocaleString();
-  document.getElementById('tdee-v').textContent=tdee.toLocaleString();
-  document.getElementById('loss-v').textContent=loss.toLocaleString();
-  document.getElementById('gain-v').textContent=gain.toLocaleString();
-  document.getElementById('mc').textContent=Math.round(tdee*0.5/4);
-  document.getElementById('mp').textContent=Math.round(tdee*0.25/4);
-  document.getElementById('mf').textContent=Math.round(tdee*0.25/9);
-  if(bmrChart)bmrChart.destroy();
-  bmrChart=new Chart(document.getElementById('bmr-chart'),{
-    type:'bar',
-    data:{
-      labels:['기초대사량','유지 칼로리','감량 목표','증량 목표'],
-      datasets:[{
-        data:[bmr,tdee,loss,gain],
-        backgroundColor:['#B4B2A9','#1D9E75','#378ADD','#EF9F27'],
-        borderRadius:6,
-        borderSkipped:false
-      }]
-    },
-    options:{
-      responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{display:false},tooltip:{callbacks:{label:v=>v.raw.toLocaleString()+' kcal'}}},
-      scales:{
-        x:{grid:{display:false},ticks:{font:{size:11},color:'#888'}},
-        y:{grid:{color:'rgba(0,0,0,.06)'},ticks:{font:{size:11},color:'#888',callback:v=>v.toLocaleString()}}
-      }
-    }
-  });
-  show('r-bmr');
-}
-
-function doBF(){
-  const sex=document.getElementById('f-sex').value;
-  const h=+document.getElementById('f-h').value;
-  const waist=+document.getElementById('f-waist').value;
-  const neck=+document.getElementById('f-neck').value;
-  const hip=+document.getElementById('f-hip').value;
-  if(!h||!waist||!neck)return;
-  let bf;
-  if(sex==='m') bf=86.010*Math.log10(waist-neck)-70.041*Math.log10(h)+36.76;
-  else{if(!hip)return;bf=163.205*Math.log10(waist+hip-neck)-97.684*Math.log10(h)-78.387;}
-  bf=Math.max(2,bf);
-  document.getElementById('bf-v').textContent=bf.toFixed(1);
-  document.getElementById('bf-ref-note').style.display='none';
-  let cat,range,cls,st,ss;
-  if(sex==='m'){
-    if(bf<6){cat='필수 지방';range='< 6%';cls='info';st='필수 지방 수준입니다';ss='여성의 경우 14% 미만이 필수 지방 범위입니다.'}
-    else if(bf<14){cat='운동선수형';range='6–13%';cls='ok';st='매우 우수한 체지방률입니다';ss='전문 운동선수 수준의 체지방을 유지하고 있습니다.'}
-    else if(bf<18){cat='건강 우수';range='14–17%';cls='ok';st='건강한 체지방 범위입니다';ss='이상적인 건강 체지방을 유지하고 있습니다!'}
-    else if(bf<25){cat='보통';range='18–24%';cls='warn';st='평균 수준의 체지방입니다';ss='규칙적인 근력 운동으로 체지방을 줄여보세요.'}
-    else{cat='비만';range='≥ 25%';cls='danger';st='체지방이 높은 수준입니다';ss='식단 관리와 유산소+근력 운동 병행을 권장합니다.'}
-  }else{
-    if(bf<14){cat='필수 지방';range='< 14%';cls='info';st='필수 지방 수준입니다';ss='너무 낮은 체지방은 호르몬 건강에 영향을 줄 수 있습니다.'}
-    else if(bf<21){cat='운동선수형';range='14–20%';cls='ok';st='매우 우수한 체지방률입니다';ss='여성 운동선수 수준의 체지방을 유지하고 있습니다.'}
-    else if(bf<25){cat='건강 우수';range='21–24%';cls='ok';st='건강한 체지방 범위입니다';ss='이상적인 건강 체지방을 유지하고 있습니다!'}
-    else if(bf<32){cat='보통';range='25–31%';cls='warn';st='평균 수준의 체지방입니다';ss='규칙적인 운동으로 체지방 감소를 목표로 하세요.'}
-    else{cat='비만';range='≥ 32%';cls='danger';st='체지방이 높은 수준입니다';ss='전문가와 함께 체계적인 감량 계획을 세워보세요.'}
-  }
-  document.getElementById('bf-cat').textContent=cat;
-  document.getElementById('bf-range').textContent=range;
-  setStatus(document.getElementById('bf-status'),cls,st,ss);
-  document.getElementById('bf-mass').textContent='—';
-  document.getElementById('lbm-v').textContent='—';
-  if(bfChart)bfChart.destroy();
-  bfChart=new Chart(document.getElementById('bf-chart'),{
-    type:'doughnut',
-    data:{
-      labels:['체지방 ('+bf.toFixed(1)+'%)','제지방 ('+(100-bf).toFixed(1)+'%)'],
-      datasets:[{data:[bf,100-bf],backgroundColor:['#E24B4A','#1D9E75'],borderWidth:0,hoverOffset:4}]
-    },
-    options:{
-      responsive:true,maintainAspectRatio:false,cutout:'68%',
-      plugins:{legend:{display:false},tooltip:{callbacks:{label:v=>v.label}}}
-    }
-  });
-  show('r-bf');
-}
-
-function doHR(){
-  const age=+document.getElementById('hr-age').value;
-  const rest=+document.getElementById('hr-rest').value||65;
-  if(!age)return;
-  const mx=220-age,hrr=mx-rest;
-  document.getElementById('hr-max').textContent=mx;
-  document.getElementById('hr-hrr').textContent=hrr;
-  const fatLo=Math.round(rest+0.6*hrr),fatHi=Math.round(rest+0.7*hrr);
-  document.getElementById('hr-fat').textContent=fatLo+'–'+fatHi;
-  const zones=[
-    {name:'회복',pct:[.5,.6],desc:'가벼운 웜업 / 쿨다운',color:'#5DCAA5'},
-    {name:'지방 연소',pct:[.6,.7],desc:'지방 연소 최적 구간',color:'#639922'},
-    {name:'유산소',pct:[.7,.8],desc:'심폐 기능 향상',color:'#EF9F27'},
-    {name:'무산소',pct:[.8,.9],desc:'고강도 인터벌 트레이닝',color:'#D85A30'},
-    {name:'최대 강도',pct:[.9,1.0],desc:'단시간 전력 질주',color:'#A32D2D'},
-  ];
-  const zWrap=document.getElementById('hr-zones');
-  zWrap.innerHTML=zones.map(z=>{
-    const lo=Math.round(rest+z.pct[0]*hrr),hi=Math.round(rest+z.pct[1]*hrr);
-    return`<div class="zone-row"><div class="zone-dot" style="background:${z.color}"></div><div><div class="zone-name">${z.name}</div><div class="zone-desc">${z.desc}</div></div><div class="zone-bpm">${lo}–${hi} bpm</div></div>`;
-  }).join('');
-  if(hrChart)hrChart.destroy();
-  const labels=zones.map(z=>z.name);
-  const lows=zones.map(z=>Math.round(rest+z.pct[0]*hrr));
-  const highs=zones.map(z=>Math.round(rest+z.pct[1]*hrr));
-  hrChart=new Chart(document.getElementById('hr-chart'),{
-    type:'bar',
-    data:{
-      labels,
-      datasets:[
-        {label:'시작',data:lows,backgroundColor:'rgba(0,0,0,0)',borderWidth:0,stack:'z'},
-        {label:'구간',data:highs.map((h,i)=>h-lows[i]),backgroundColor:zones.map(z=>z.color+'CC'),borderRadius:4,borderSkipped:false,stack:'z'}
-      ]
-    },
-    options:{
-      indexAxis:'y',responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{display:false},tooltip:{
-        callbacks:{
-          label:ctx=>{
-            if(ctx.datasetIndex===0)return null;
-            const i=ctx.dataIndex;
-            return`${lows[i]}–${highs[i]} bpm`;
-          },
-          title:ctx=>ctx[0].label
+const DATA = {
+  categories: ["심폐소생", "외상·출혈", "신경계", "중독·알레르기", "산과·소아", "기도관리"],
+  situations: [
+    {
+      id: 1, cat: "심폐소생", name: "심정지 (CPR)", sev: "critical",
+      icon: "ti-heart-broken",
+      meta: "즉각 조치 필요 · 기본생명지지",
+      warning: "즉시 코드팀 호출 및 제세동기 요청. 목격 후 10초 이내 CPR 시작.",
+      groups: [
+        {
+          title: "즉각 대응 (0–2분)",
+          steps: [
+            { text: "반응 확인 — 어깨 두드리며 큰 소리로 이름 부름", note: "반응 없으면 즉시 다음 단계" },
+            { text: "코드 블루 호출 — 팀 소집 및 제세동기(AED) 요청" },
+            { text: "호흡 확인 — 10초 이내, 비정상 호흡이면 심정지로 판단" },
+            { text: "가슴 압박 시작 — 속도 100–120회/분, 깊이 5–6cm, 완전 이완 확인" },
+          ]
+        },
+        {
+          title: "전문 소생술",
+          steps: [
+            { text: "압박 : 인공호흡 = 30 : 2 비율 유지 (2인 이상 팀 구성 시)", note: "기관 삽관 완료 후 비동기 압박 전환" },
+            { text: "제세동기 도착 즉시 패드 부착 — 분석 중 압박 최소 중단" },
+            { text: "Epinephrine 1mg IV 3–5분마다 투여" },
+            { text: "ROSC 확인 후 목표 체온 관리 시작 고려 (32–36°C)" },
+          ]
         }
-      }},
-      scales:{
-        x:{min:rest-10,grid:{color:'rgba(0,0,0,.05)'},ticks:{font:{size:11},color:'#888',callback:v=>v+' bpm'}},
-        y:{grid:{display:false},ticks:{font:{size:11},color:'#888'}}
-      }
-    }
-  });
-  show('r-hr');
+      ],
+      quickQs: ["소아 CPR 압박 깊이는?", "약물 투여 순서 알려줘", "ROSC 후 처치는?"]
+    },
+    {
+      id: 2, cat: "심폐소생", name: "심실세동 / VF", sev: "critical",
+      icon: "ti-activity",
+      meta: "즉각 조치 필요 · 부정맥",
+      warning: "VF/pVT는 즉각 제세동. 압박을 멈추지 말 것.",
+      groups: [
+        {
+          title: "즉각 대응",
+          steps: [
+            { text: "심전도 확인으로 VF/pVT 판별" },
+            { text: "CPR 유지하며 제세동기 충전 — 이상성 200J / 단상성 360J", note: "충전 완료 전까지 압박 멈추지 않음" },
+            { text: "쇼크 직후 즉시 CPR 재개 — 2분 후 재분석" },
+            { text: "Amiodarone 300mg IV bolus (2회차부터 150mg)" },
+          ]
+        }
+      ],
+      quickQs: ["소아 제세동 에너지 기준", "토르사드 드 포인트 처치는?", "Amiodarone 금기 확인"]
+    },
+    {
+      id: 3, cat: "외상·출혈", name: "대량 출혈 / 쇼크", sev: "critical",
+      icon: "ti-droplet",
+      meta: "즉각 조치 필요 · 외상",
+      warning: "저혈압+빈맥+창백 = 출혈성 쇼크 의심. 2개 이상 정맥로 즉시 확보.",
+      groups: [
+        {
+          title: "지혈 및 수액",
+          steps: [
+            { text: "직접 압박 — 깨끗한 거즈로 강하게 지속 압박, 최소 10분" },
+            { text: "사지 출혈 → 지혈대(Tourniquet) 적용 — 부위에서 5–7cm 상방", note: "적용 시간 기록 필수" },
+            { text: "18G 이상 정맥로 2개 확보 — 등장성 생리식염수 1–2L 급속 투여" },
+            { text: "수혈 준비 — 혈액형 교차검사, RBC:FFP:PLT = 1:1:1 (대량 수혈 프로토콜)" },
+          ]
+        },
+        {
+          title: "모니터링",
+          steps: [
+            { text: "활력징후 5분마다 측정 — 수축기 90mmHg 이상 유지 목표" },
+            { text: "소변량 모니터링 — 0.5mL/kg/hr 이상 유지" },
+          ]
+        }
+      ],
+      quickQs: ["수혈 부작용 대처법", "대량 수혈 프로토콜 기준", "DIC 징후와 처치"]
+    },
+    {
+      id: 4, cat: "외상·출혈", name: "두부 외상 / TBI", sev: "high",
+      icon: "ti-brain",
+      meta: "긴급 조치 · 신경외과 협진",
+      warning: "ICP 상승 징후: 쿠싱 트라이어드(고혈압·서맥·불규칙 호흡) 즉시 보고.",
+      groups: [
+        {
+          title: "초기 평가",
+          steps: [
+            { text: "GCS 평가 — 눈뜨기(E), 언어(V), 운동(M) 각각 기록", note: "GCS ≤ 8: 기도 보호 고려" },
+            { text: "동공 반응 확인 — 좌우 크기, 광반사" },
+            { text: "경추 고정 유지 — 경추 손상 배제 전까지" },
+          ]
+        },
+        {
+          title: "처치",
+          steps: [
+            { text: "산소 포화도 95% 이상 유지 — 저산소증 금지" },
+            { text: "혈압 유지 — 수축기 110mmHg 이상 (뇌관류압 확보)" },
+            { text: "두부 30° 거상 — ICP 감소" },
+            { text: "Mannitol 0.25–1g/kg IV (삼투성 이뇨) 또는 고장성 식염수 고려" },
+          ]
+        }
+      ],
+      quickQs: ["헤르니에이션 징후 설명", "만니톨 금기는?", "응급 개두술 적응증"]
+    },
+    {
+      id: 5, cat: "신경계", name: "뇌졸중 / Stroke", sev: "critical",
+      icon: "ti-brain",
+      meta: "즉각 조치 · Time is Brain",
+      warning: "증상 발현 후 4.5시간 이내 tPA 투여 가능. 즉시 CT 촬영.",
+      groups: [
+        {
+          title: "FAST 평가 및 코드 스트로크",
+          steps: [
+            { text: "FAST 확인 — Face(안면마비) / Arm(팔 처짐) / Speech(언어) / Time(시간)" },
+            { text: "코드 스트로크 발령 — 뇌졸중 팀 즉시 호출" },
+            { text: "비조영 뇌 CT + CT angiography 즉시 시행" },
+            { text: "혈당 확인 — 저혈당 감별, 혈당 140–180mg/dL 유지" },
+          ]
+        },
+        {
+          title: "혈전용해 / 혈관내 치료",
+          steps: [
+            { text: "tPA (Alteplase) 0.9mg/kg IV — 최대 90mg, 10% bolus 후 60분 주입", note: "금기 확인 필수: 출혈성 변환, 최근 수술 등" },
+            { text: "대혈관 폐색 시 혈관내 혈전제거술(EVT) 고려 — 24시간 이내" },
+          ]
+        }
+      ],
+      quickQs: ["tPA 금기 목록 알려줘", "혈압 조절 기준은?", "출혈성 뇌졸중 처치법"]
+    },
+    {
+      id: 6, cat: "신경계", name: "경련 / Status Epilepticus", sev: "high",
+      icon: "ti-bolt",
+      meta: "긴급 조치 · 신경과",
+      warning: "5분 이상 경련 = 뇌전증 지속상태. 즉시 약물 투여 시작.",
+      groups: [
+        {
+          title: "즉각 처치",
+          steps: [
+            { text: "기도 확보 — 산소 공급, 흡인 방지 측위" },
+            { text: "Lorazepam 0.1mg/kg IV (최대 4mg) — 2분에 걸쳐 투여", note: "IV 불가 시 Midazolam 10mg IM" },
+            { text: "혈당 즉시 확인 — 저혈당 교정" },
+            { text: "2차 약제: Valproate 40mg/kg IV 또는 Levetiracetam 60mg/kg IV" },
+          ]
+        }
+      ],
+      quickQs: ["소아 경련 용량 기준", "난치성 경련 처치법", "경련 후 검사 항목"]
+    },
+    {
+      id: 7, cat: "중독·알레르기", name: "아나필락시스", sev: "critical",
+      icon: "ti-alert-triangle",
+      meta: "즉각 조치 필요 · 알레르기",
+      warning: "아나필락시스 의심 즉시 Epinephrine 투여. 지체 시 사망 위험.",
+      groups: [
+        {
+          title: "즉각 대응",
+          steps: [
+            { text: "원인 물질 제거 — IV 투약 중단, 벌침 제거 등" },
+            { text: "Epinephrine 0.3–0.5mg IM (대퇴 외측) — 5–15분마다 반복 가능", note: "소아: 0.01mg/kg, 최대 0.5mg" },
+            { text: "앙아위 + 하지 거상 — 쇼크 체위" },
+            { text: "고유량 산소 투여 — 100% O₂, 15L/min" },
+          ]
+        },
+        {
+          title: "보조 치료",
+          steps: [
+            { text: "H1 차단제: Diphenhydramine 25–50mg IV" },
+            { text: "Corticosteroid: Hydrocortisone 200mg IV (지연 반응 예방)" },
+            { text: "기관지 경련 시 Salbutamol 흡입" },
+          ]
+        }
+      ],
+      quickQs: ["Epinephrine 자동주사기 사용법", "양상성 아나필락시스 감시 기간", "다음 예방 교육"]
+    },
+    {
+      id: 8, cat: "중독·알레르기", name: "중독 / 과다복용", sev: "high",
+      icon: "ti-pill",
+      meta: "긴급 조치 · 독성학 협진",
+      warning: "알 수 없는 물질 흡입 시 PPE 착용. 독성정보센터 1588-1900 연락.",
+      groups: [
+        {
+          title: "초기 평가",
+          steps: [
+            { text: "AEIOU-TIPS 감별 — 의식 저하 원인 평가" },
+            { text: "활력징후, GCS, 동공 반응, 피부 상태 평가" },
+            { text: "약물 정보 수집 — 종류, 양, 시간, 경로" },
+          ]
+        },
+        {
+          title: "처치",
+          steps: [
+            { text: "아편계 중독: Naloxone 0.4–2mg IV (반복 투여 가능)", note: "반감기 주의: Naloxone < 오피오이드" },
+            { text: "벤조디아제핀 과다: Flumazenil 0.2mg IV (경련 위험 주의)" },
+            { text: "활성탄 투여 — 섭취 1시간 이내, 기도 보호 확인 후" },
+          ]
+        }
+      ],
+      quickQs: ["유기인계 중독 처치", "TCA 과다복용 심독성 처치", "투석 적응 독소는?"]
+    },
+    {
+      id: 9, cat: "산과·소아", name: "산과적 응급", sev: "critical",
+      icon: "ti-baby",
+      meta: "즉각 조치 · 산부인과 협진",
+      warning: "임산부 심정지 시 4분 이내 제왕절개 준비. 좌측 자궁 편위 필수.",
+      groups: [
+        {
+          title: "자간증 처치",
+          steps: [
+            { text: "MgSO₄ 4–6g IV 부하 → 1–2g/hr 유지", note: "슬개반사, 호흡수, 소변량 모니터링 필수" },
+            { text: "혈압 조절 — Labetalol 20mg IV 또는 Hydralazine 5mg IV" },
+            { text: "경련 시 Diazepam 5–10mg IV" },
+          ]
+        },
+        {
+          title: "산후 출혈",
+          steps: [
+            { text: "자궁 마사지 — 자궁 수축 촉진" },
+            { text: "Oxytocin 10–40unit IV 주입" },
+            { text: "Misoprostol 800mcg 직장 투여 — Oxytocin 실패 시" },
+          ]
+        }
+      ],
+      quickQs: ["HELLP 증후군 진단 기준", "양수색전증 처치법", "신생아 소생술 순서"]
+    },
+    {
+      id: 10, cat: "기도관리", name: "기도 폐쇄 / 질식", sev: "critical",
+      icon: "ti-wind",
+      meta: "즉각 조치 필요 · 기도관리",
+      warning: "완전 기도 폐쇄 = 말을 못함. 즉시 복부 밀어올리기(Heimlich) 시행.",
+      groups: [
+        {
+          title: "의식 있는 환자",
+          steps: [
+            { text: "5회 등 두드리기 — 양쪽 견갑골 사이 강하게" },
+            { text: "5회 복부 밀어올리기 (Heimlich) — 명치 아래 주먹 대고 상방 압박" },
+            { text: "이물질 제거 또는 의식 소실까지 반복" },
+          ]
+        },
+        {
+          title: "의식 없는 환자",
+          steps: [
+            { text: "CPR 시작 — 매 압박 후 구강 내 이물질 확인" },
+            { text: "후두경으로 직시 확인 — 이물질 겸자 제거" },
+            { text: "기관내 삽관 시도 또는 윤상갑상막 절개술(CricothyRotomy) 고려" },
+          ]
+        }
+      ],
+      quickQs: ["영아 기도 폐쇄 처치법", "윤상갑상막 절개 방법", "삽관 실패 시 대안"]
+    },
+    {
+      id: 11, cat: "기도관리", name: "급성 호흡부전 / ARDS", sev: "high",
+      icon: "ti-lungs",
+      meta: "긴급 조치 · 중환자의학",
+      warning: "PaO₂/FiO₂ < 200 = 심한 ARDS. 폐보호 환기 전략 필수.",
+      groups: [
+        {
+          title: "초기 처치",
+          steps: [
+            { text: "고유량 산소 — 비재호흡마스크 15L/min" },
+            { text: "HFNC 또는 NIV(BiPAP) 시도 — 경증~중등증" },
+            { text: "삽관 및 기계환기 — SpO₂ < 90% 지속, GCS 저하 시" },
+          ]
+        },
+        {
+          title: "기계환기 설정",
+          steps: [
+            { text: "일회호흡량 4–6mL/kg (예측체중 기준) — 폐손상 최소화" },
+            { text: "PEEP 5–15cmH₂O — FiO₂ 감량 목표" },
+            { text: "복와위 요법 — 중증 ARDS, 12–16시간/일" },
+          ]
+        }
+      ],
+      quickQs: ["ARDSnet 프로토콜 설명", "ECMO 적응증은?", "진정 및 진통 기준"]
+    },
+  ]
+};
+
+let activeCategory = null;
+let activeSituation = null;
+let currentContext = "";
+
+function init() {
+  renderCategoryTabs();
+  renderSituations(DATA.situations);
 }
 
-function doWater(){
-  const w=+document.getElementById('w-wt').value;
-  const ex=+document.getElementById('w-ex').value||0;
-  const cl=+document.getElementById('w-cl').value;
-  const sp=+document.getElementById('w-sp').value;
-  if(!w)return;
-  let ml=Math.round(w*35+(ex/30)*350+cl+sp);
-  document.getElementById('h2o-ml').textContent=ml.toLocaleString();
-  document.getElementById('h2o-cups').textContent=Math.round(ml/200);
-  document.getElementById('h2o-btl').textContent=(ml/500).toFixed(1);
-  document.getElementById('h2o-hr').textContent=Math.round(ml/16);
-  let tip=ml<2000?'기본 수분 목표를 꾸준히 채워가세요.':ml<2500?'균형 잡힌 수분 섭취 목표입니다. 하루에 고르게 나눠 마시세요.':ml<3000?'활동량이 많습니다. 물병을 항상 가지고 다니세요.':'매우 높은 수분 요구량입니다. 전해질 보충도 함께 고려하세요.';
-  document.getElementById('h2o-tip').textContent=tip;
-  const bottleCount=Math.ceil(ml/500);
-  const filled=ml/500;
-  const wrap=document.getElementById('h2o-bottles');
-  wrap.innerHTML='';
-  for(let i=0;i<Math.min(bottleCount,20);i++){
-    const frac=Math.min(1,filled-i);
-    const pct=Math.round(frac*100);
-    wrap.innerHTML+=`<div><div class="bottle-cap"></div><div class="bottle"><div class="bottle-fill" style="height:${pct}%"></div></div></div>`;
-  }
-  show('r-h2o');
+function renderCategoryTabs() {
+  const tabs = document.getElementById("categoryTabs");
+  const allBtn = document.createElement("button");
+  allBtn.className = "tab-btn active";
+  allBtn.textContent = "전체";
+  allBtn.onclick = () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    allBtn.classList.add("active");
+    activeCategory = null;
+    renderSituations(DATA.situations);
+  };
+  tabs.appendChild(allBtn);
+
+  DATA.categories.forEach(cat => {
+    const btn = document.createElement("button");
+    btn.className = "tab-btn";
+    btn.textContent = cat;
+    btn.onclick = () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCategory = cat;
+      renderSituations(DATA.situations.filter(s => s.cat === cat));
+    };
+    tabs.appendChild(btn);
+  });
 }
+
+function renderSituations(list) {
+  const el = document.getElementById("situationList");
+  el.innerHTML = "";
+  list.forEach(s => {
+    const div = document.createElement("div");
+    div.className = "situation-item" + (activeSituation && activeSituation.id === s.id ? " active" : "");
+    div.onclick = () => selectSituation(s);
+    const sevClass = s.sev === "critical" ? "sev-critical" : s.sev === "high" ? "sev-high" : "sev-medium";
+    const sevLabel = s.sev === "critical" ? "긴급" : s.sev === "high" ? "준긴급" : "일반";
+    div.innerHTML = `
+      <i class="ti ${s.icon} situation-icon" aria-hidden="true"></i>
+      <span class="situation-name">${s.name}</span>
+      <span class="situation-severity ${sevClass}">${sevLabel}</span>
+    `;
+    el.appendChild(div);
+  });
+}
+
+function selectSituation(s) {
+  activeSituation = s;
+  document.querySelectorAll(".situation-item").forEach(el => el.classList.remove("active"));
+  event.currentTarget.classList.add("active");
+
+  document.getElementById("guidePlaceholder").style.display = "none";
+  const gc = document.getElementById("guideContent");
+  gc.classList.add("visible");
+
+  document.getElementById("guideTitle").textContent = s.name;
+  document.getElementById("guideMeta").textContent = s.meta;
+
+  const badge = document.getElementById("severityBadge");
+  if (s.sev === "critical") {
+    badge.textContent = "🔴 긴급"; badge.style.background = "#FCEBEB"; badge.style.color = "#A32D2D";
+  } else if (s.sev === "high") {
+    badge.textContent = "🟠 준긴급"; badge.style.background = "#FAEEDA"; badge.style.color = "#854F0B";
+  } else {
+    badge.textContent = "🟢 일반"; badge.style.background = "#EAF3DE"; badge.style.color = "#3B6D11";
+  }
+
+  const area = document.getElementById("guideStepsArea");
+  let html = "";
+  if (s.warning) {
+    html += `<div class="warning-box"><i class="ti ti-alert-circle wi" aria-hidden="true"></i><p>${s.warning}</p></div>`;
+  }
+  s.groups.forEach(g => {
+    let stepNum = 1;
+    html += `<div class="step-group"><div class="step-group-title">${g.title}</div>`;
+    g.steps.forEach(step => {
+      html += `<div class="step-item"><div class="step-num">${stepNum++}</div><div><div class="step-text">${step.text}</div>${step.note ? `<div class="step-note">${step.note}</div>` : ""}</div></div>`;
+    });
+    html += `</div>`;
+  });
+  area.innerHTML = html;
+
+  currentContext = `현재 선택된 응급 상황: ${s.name}\n카테고리: ${s.cat}\n중증도: ${s.sev}`;
+  
+  const qb = document.getElementById("quickBtns");
+  qb.innerHTML = "";
+  if (s.quickQs) {
+    s.quickQs.forEach(q => {
+      const btn = document.createElement("button");
+      btn.className = "quick-btn";
+      btn.textContent = q;
+      btn.onclick = () => {
+        document.getElementById("aiQuestion").value = q;
+        askAI();
+      };
+      qb.appendChild(btn);
+    });
+  }
+
+  document.getElementById("aiResponse").classList.remove("visible");
+  document.getElementById("aiResponse").textContent = "";
+}
+
+function handleSearch() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  if (!q) { renderSituations(DATA.situations); return; }
+  const filtered = DATA.situations.filter(s =>
+    s.name.toLowerCase().includes(q) ||
+    s.cat.toLowerCase().includes(q) ||
+    s.meta.toLowerCase().includes(q)
+  );
+  renderSituations(filtered);
+}
+
+document.getElementById("searchInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") handleSearch();
+});
+
+async function askAI() {
+  const q = document.getElementById("aiQuestion").value.trim();
+  if (!q) return;
+
+  const respEl = document.getElementById("aiResponse");
+  const btn = document.getElementById("askBtn");
+  btn.disabled = true;
+  respEl.classList.add("visible");
+  respEl.innerHTML = '<span class="loading-dots"><span></span><span></span><span></span></span>';
+
+  const situationContext = activeSituation
+    ? `현재 열람 중인 응급 상황: "${activeSituation.name}" (${activeSituation.cat}, 중증도: ${activeSituation.sev === "critical" ? "긴급" : "준긴급"})`
+    : "특정 상황 미선택";
+
+  const systemPrompt = `당신은 종합병원에서 사용하는 응급처치 가이드 AI 어시스턴트입니다.
+의료진(의사, 간호사, 응급구조사)을 위한 정확하고 간결한 임상 정보를 제공합니다.
+응답은 한국어로, 3–5문장 이내로 간결하게 핵심만 답변하세요.
+중요 수치(용량, 속도, 기준치)는 명확히 포함하세요.
+면책사항은 생략하고 실용적 임상 정보에 집중하세요.
+${situationContext}`;
+
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages: [{ role: "user", content: q }]
+      })
+    });
+    const data = await res.json();
+    const text = data.content?.map(b => b.text || "").join("") || "응답을 가져올 수 없습니다.";
+    respEl.textContent = text;
+  } catch (e) {
+    respEl.textContent = "오류가 발생했습니다. 다시 시도해 주세요.";
+  }
+
+  btn.disabled = false;
+  document.getElementById("aiQuestion").value = "";
+}
+
+init();
 </script>
